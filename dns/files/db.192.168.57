@@ -1,0 +1,13 @@
+$TTL    604800
+@       IN      SOA     dns.adrian.test. admin.adrian.test. (
+                        2026112901      ; Serial
+                        604800          ; Refresh
+                        86400           ; Retry
+                        2419200         ; Expire
+                        604800 )        ; Negative Cache TTL
+;
+@       IN      NS      dns.adrian.test.
+
+5       IN      PTR     dns.adrian.test.
+6       IN      PTR     ansible.adrian.test.
+7       IN      PTR     negocio.adrian.test.
