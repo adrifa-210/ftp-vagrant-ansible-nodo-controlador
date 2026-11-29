@@ -37,8 +37,8 @@ chown vagrant:vagrant ./inventory.yml
 cp -vrf /vagrant/dns .
 chown -R vagrant:vagrant ./dns
 
-# cp -vrf /vagrant/web .
-# chown -R vagrant:vagrant ./web
+cp -vrf /vagrant/web .
+chown -R vagrant:vagrant ./web
 
 # cp -vrf /vagrant/ftp .
 # chown -R vagrant:vagrant ./ftp
