@@ -3,6 +3,7 @@
 - **Autor:** Adrián Fernández
 - **Repositorio:** [https://github.com/adrifa-210/ftp-vagrant-ansible-nodo-controlador](https://github.com/adrifa-210/ftp-vagrant-ansible-nodo-controlador)
 - **Licencia:** [GNU General Public License v3.0 (GPL-3.0)](LICENSE)
+- **Memoria:** [Documentación completa del proceso](docs/memoria.md)
 
 ## Objetivo del proyecto
 
