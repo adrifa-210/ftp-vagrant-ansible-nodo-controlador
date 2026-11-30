@@ -57,7 +57,7 @@ end
 
 Tras ejecutar `vagrant up`, las tres máquinas aparecen en estado `running`:
 
-![vagrant status mostrando las 3 VMs en running](docs/2026-11/powershell_66YknGSiDT.png)
+![vagrant status mostrando las 3 VMs en running](2026-11/powershell_66YknGSiDT.png)
 
 ### 3.3. Script de aprovisionamiento del nodo controlador
 
@@ -95,7 +95,7 @@ ansible-playbook ftp/ftp.yml --vault-password-file ./.vault_pass.txt
 
 La siguiente captura muestra la ejecución completa del aprovisionamiento del nodo controlador, la comprobación del inventario (`ansible-inventory --graph`), el test de conectividad (`ansible all -m ping`) y la ejecución de `uptime` en ambas máquinas gestionadas:
 
-![vagrant provision ansible + ansible-inventory + ping + uptime](docs/2026-11/powershell_CJQ8lVchrN.png)
+![vagrant provision ansible + ansible-inventory + ping + uptime](2026-11/powershell_CJQ8lVchrN.png)
 
 ---
 
@@ -139,7 +139,7 @@ collections:
 
 ### 4.4. Comprobación: instalación de `community.crypto`
 
-![ansible-galaxy collection install community.crypto](docs/2026-11/Antigravity_IDE_3mMfjouRn3.png)
+![ansible-galaxy collection install community.crypto](2026-11/Antigravity_IDE_3mMfjouRn3.png)
 
 ---
 
@@ -326,7 +326,7 @@ El playbook instala `bind9`, copia las configuraciones a `/etc/bind/` y los fich
 
 ### 5.7. Comprobación: ejecución del playbook DNS
 
-![ansible-playbook dns/dns.yml ejecutado con éxito](docs/2026-11/Antigravity_IDE_NELcw6Nnk7.png)
+![ansible-playbook dns/dns.yml ejecutado con éxito](2026-11/Antigravity_IDE_NELcw6Nnk7.png)
 
 Todas las tareas finalizan correctamente: instalación de BIND, copia de los ficheros de configuración y zonas, validación de la configuración (`named-checkconf`), validación de la zona directa e inversa (`named-checkzone`), y reinicio del servicio BIND.
 
@@ -334,17 +334,17 @@ Todas las tareas finalizan correctamente: instalación de BIND, copia de los fic
 
 Se configura la IP `192.168.57.5` como servidor DNS preferido en el adaptador de red de Windows para poder resolver los nombres `www.adrian.test` y `ftp.adrian.test` desde el navegador y el cliente FTP:
 
-![Configuración de red Windows con DNS 192.168.57.5](docs/2026-11/Antigravity_IDE_q81S1JNRI1.png)
+![Configuración de red Windows con DNS 192.168.57.5](2026-11/Antigravity_IDE_q81S1JNRI1.png)
 
 ### 5.9. Comprobación: resolución de nombres DNS
 
 Mediante `nslookup` se verifica la resolución directa de `www.adrian.test` y `ftp.adrian.test` (ambos apuntan a `negocio.adrian.test` / `192.168.57.7`) y la resolución inversa de `192.168.57.7`:
 
-![nslookup www.adrian.test, ftp.adrian.test y resolución inversa](docs/2026-11/Antigravity_IDE_gk6F29LGgI.png)
+![nslookup www.adrian.test, ftp.adrian.test y resolución inversa](2026-11/Antigravity_IDE_gk6F29LGgI.png)
 
 También se comprueba desde el equipo anfitrión con PowerShell:
 
-![nslookup www.adrian.test desde Windows](docs/2026-11/Antigravity_IDE_lDZXjgeC4e.png)
+![nslookup www.adrian.test desde Windows](2026-11/Antigravity_IDE_lDZXjgeC4e.png)
 
 ---
 
@@ -414,13 +414,13 @@ Instala Apache2, copia la página de prueba a `/var/www/html/index.html` y deja 
 
 ### 6.4. Comprobación: ejecución del playbook web
 
-![ansible-playbook web/web.yml ejecutado con éxito](docs/2026-11/Antigravity_IDE_YilIFAkNZF.png)
+![ansible-playbook web/web.yml ejecutado con éxito](2026-11/Antigravity_IDE_YilIFAkNZF.png)
 
 ### 6.5. Comprobación: página web servida por Apache
 
 Accediendo a `http://www.adrian.test` (antes de modificarla mediante FTP) se muestra la página de prueba:
 
-![Página web inicial en http://www.adrian.test](docs/2026-11/brave_6YjW1Fl3S7.png)
+![Página web inicial en http://www.adrian.test](2026-11/brave_6YjW1Fl3S7.png)
 
 ---
 
@@ -555,31 +555,31 @@ El playbook realiza las siguientes tareas:
 
 Se conecta como `ana` al servidor `ftp.adrian.test` usando el protocolo FTP con **cifrado TLS/SSL explícito** (puerto 21). Se observa que la conexión se establece por nombre de servidor, no por IP:
 
-![WinSCP - Inicio de sesión de ana con FTPES en ftp.adrian.test](docs/2026-11/WinSCP_VcpF3CU9Uh.png)
+![WinSCP - Inicio de sesión de ana con FTPES en ftp.adrian.test](2026-11/WinSCP_VcpF3CU9Uh.png)
 
 ### 8.2. Subida de `index.html` como `ana` a `/var/www/html`
 
 La usuaria `ana`, al no estar enjaulada, puede navegar a `/var/www/html` y subir un archivo `index.html` modificado. La captura muestra el diálogo de subida y la ruta remota `/var/www/html/`:
 
-![WinSCP - ana subiendo index.html a /var/www/html](docs/2026-11/WinSCP_bkoqhxMxdC.png)
+![WinSCP - ana subiendo index.html a /var/www/html](2026-11/WinSCP_bkoqhxMxdC.png)
 
 ### 8.3. Comprobación: página web modificada
 
 Tras la subida por FTP, al acceder a `http://www.adrian.test` se muestra la página modificada, confirmando que la subida ha tenido éxito:
 
-![Página web modificada en http://www.adrian.test](docs/2026-11/brave_37EYHQlU4W.png)
+![Página web modificada en http://www.adrian.test](2026-11/brave_37EYHQlU4W.png)
 
 ### 8.4. Conexión de `juan` por FTPES (`ftp.adrian.test`)
 
 Se conecta como `juan` al servidor `ftp.adrian.test` con FTP cifrado TLS/SSL explícito:
 
-![WinSCP - Inicio de sesión de juan con FTPES en ftp.adrian.test](docs/2026-11/WinSCP_hvK1S0yXMS.png)
+![WinSCP - Inicio de sesión de juan con FTPES en ftp.adrian.test](2026-11/WinSCP_hvK1S0yXMS.png)
 
 ### 8.5. Comprobación: `juan` enjaulado en su directorio personal
 
 El usuario `juan` queda limitado a su directorio personal (`/`), sin posibilidad de navegar fuera de él. El panel derecho muestra únicamente la raíz de su jaula:
 
-![WinSCP - juan enjaulado en su directorio /](docs/2026-11/WinSCP_QM8BRbxYCs.png)
+![WinSCP - juan enjaulado en su directorio /](2026-11/WinSCP_QM8BRbxYCs.png)
 
 ---
 
@@ -587,7 +587,7 @@ El usuario `juan` queda limitado a su directorio personal (`/`), sin posibilidad
 
 Desde el equipo anfitrión se accede al nodo controlador mediante `vagrant ssh ansible`:
 
-![vagrant ssh ansible](docs/2026-11/powershell_fR5WPPYcld.png)
+![vagrant ssh ansible](2026-11/powershell_fR5WPPYcld.png)
 
 ---
 
